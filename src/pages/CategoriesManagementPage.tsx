@@ -2,7 +2,13 @@ import { useState, useEffect } from 'react';
 import { Plus, Edit, Trash2 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { DataTable } from '../components/DataTable';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '../components/ui/dialog';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Textarea } from '../components/ui/textarea';
@@ -72,32 +78,37 @@ export function CategoriesManagementPage() {
     {
       key: 'name',
       label: 'Nom',
-      render: (category: Category) => category.name
+      render: (category: Category) => category.name,
     },
     {
       key: 'description',
       label: 'Description',
-      render: (category: Category) => category.description
+      render: (category: Category) => category.description,
     },
     {
       key: 'actions',
       label: 'Actions',
       render: (category: Category) => (
         <div className="flex gap-2">
-          <Button variant="ghost" size="sm" onClick={() => handledeleteConfirm(category)} disabled={openedCatId !== null}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => handledeleteConfirm(category)}
+            disabled={openedCatId !== null}
+          >
             <Edit className="h-4 w-4" />
           </Button>
           <ConfirmDeleteModal
             // open={openedCatId === category.id}
-            onOpenChange={open => {
-              setOpenedCatId(open ? category.id : null) ;
+            onOpenChange={(open) => {
+              setOpenedCatId(open ? category.id : null);
               if (open) setIsDialogOpen(false);
             }}
             entityLabel="catégorie"
             entityName={category.name}
             onConfirm={async () => {
               await categoryService.deleteCategory(category.id);
-              setCategories(categories.filter(c => c.id !== category.id));
+              setCategories(categories.filter((c) => c.id !== category.id));
               toast.success('Catégorie supprimée');
               setOpenedCatId(null);
             }}
@@ -108,8 +119,8 @@ export function CategoriesManagementPage() {
             </Button>
           </ConfirmDeleteModal>
         </div>
-      )
-    }
+      ),
+    },
   ];
 
   return (
@@ -117,11 +128,16 @@ export function CategoriesManagementPage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-gray-900 mb-2">Gestion des catégories</h2>
-          <p className="text-gray-600">{categories.length} catégorie{categories.length > 1 ? 's' : ''}</p>
+          <p className="text-gray-600">
+            {categories.length} catégorie{categories.length > 1 ? 's' : ''}
+          </p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button onClick={() => setEditingCategory(null)} className=" bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+            <Button
+              onClick={() => setEditingCategory(null)}
+              className=" bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+            >
               <Plus className="h-4 w-4 mr-2" />
               Ajouter une catégorie
             </Button>
@@ -139,15 +155,20 @@ export function CategoriesManagementPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="description">Description</Label>
-                <Textarea 
-                  id="description" 
-                  name="description" 
-                  defaultValue={editingCategory?.description} 
-                  required 
+                <Textarea
+                  id="description"
+                  name="description"
+                  defaultValue={editingCategory?.description}
+                  required
                 />
               </div>
               <div className="flex gap-4">
-                <Button type="submit" className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">Sauvegarder</Button>
+                <Button
+                  type="submit"
+                  className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                >
+                  Sauvegarder
+                </Button>
                 <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
                   Annuler
                 </Button>

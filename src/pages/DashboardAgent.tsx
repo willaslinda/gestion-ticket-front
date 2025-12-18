@@ -4,7 +4,13 @@ import { useNavigate } from 'react-router-dom';
 import { Filter, AlertCircle, Clock, CheckCircle, ListTodo } from 'lucide-react';
 import { Card } from '../components/ui/card';
 import { TicketCard } from '../components/TicketCard';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
 import { useAuth } from '../context/AuthContext';
 import { TicketStatus, TicketPriority } from '../types';
 import { ticketService } from '../services/ticketService';
@@ -20,7 +26,7 @@ export function DashboardAgent() {
   useEffect(() => {
     if (!user?.id) return;
     setLoading(true);
-    ticketService.getAllTickets().then(all => {
+    ticketService.getAllTickets().then((all) => {
       setTickets(Array.isArray(all) ? all : []);
       setLoading(false);
     });
@@ -29,7 +35,7 @@ export function DashboardAgent() {
   // ne filtre que les tickets assignés à l'agent connecté
   const assignedTickets = tickets.filter((t) => String(t.assignedTo) === String(user?.id));
 
-  const filteredTickets = assignedTickets.filter(ticket => {
+  const filteredTickets = assignedTickets.filter((ticket) => {
     if (statusFilter !== 'all' && ticket.status !== statusFilter) return false;
     if (priorityFilter !== 'all' && ticket.priority !== priorityFilter) return false;
     return true;
@@ -37,9 +43,9 @@ export function DashboardAgent() {
 
   const stats = {
     assigned: assignedTickets.length,
-    enCours: assignedTickets.filter(t => t.status === 'en_cours').length,
-    resolved: assignedTickets.filter(t => t.status === 'resolu').length,
-    slaRisk: assignedTickets.filter(t => {
+    enCours: assignedTickets.filter((t) => t.status === 'en_cours').length,
+    resolved: assignedTickets.filter((t) => t.status === 'resolu').length,
+    slaRisk: assignedTickets.filter((t) => {
       if (!t.slaDeadline) return false;
       const deadline = new Date(t.slaDeadline);
       const now = new Date();
@@ -50,10 +56,7 @@ export function DashboardAgent() {
 
   return (
     <div className="space-y-6">
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
+      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
         <h2 className="text-gray-900 mb-2">Tableau de bord Agent</h2>
         <p className="text-slate-600">Gérez vos tickets assignés</p>
       </motion.div>
@@ -152,7 +155,7 @@ export function DashboardAgent() {
         </motion.div>
       </div>
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5 }}
@@ -162,8 +165,11 @@ export function DashboardAgent() {
           <Filter className="h-5 w-5 text-slate-500" />
           <span className="text-slate-700">Filtres :</span>
         </div>
-        
-        <Select value={statusFilter} onValueChange={(value) => setStatusFilter(value as TicketStatus | 'all')}>
+
+        <Select
+          value={statusFilter}
+          onValueChange={(value) => setStatusFilter(value as TicketStatus | 'all')}
+        >
           <SelectTrigger className="w-48 bg-white border-slate-200">
             <SelectValue placeholder="Statut" />
           </SelectTrigger>
@@ -177,7 +183,10 @@ export function DashboardAgent() {
           </SelectContent>
         </Select>
 
-        <Select value={priorityFilter} onValueChange={(value) => setPriorityFilter(value as TicketPriority | 'all')}>
+        <Select
+          value={priorityFilter}
+          onValueChange={(value) => setPriorityFilter(value as TicketPriority | 'all')}
+        >
           <SelectTrigger className="w-48 bg-white border-slate-200">
             <SelectValue placeholder="Priorité" />
           </SelectTrigger>
@@ -191,11 +200,7 @@ export function DashboardAgent() {
         </Select>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-      >
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
         <h3 className="text-slate-900 mb-4">Tickets assignés ({filteredTickets.length})</h3>
         <div className="grid grid-cols-1 gap-4">
           {loading ? (
@@ -214,10 +219,7 @@ export function DashboardAgent() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.7 + index * 0.05 }}
               >
-                <TicketCard
-                  ticket={ticket}
-                  onClick={() => navigate(`/tickets/${ticket.id}`)}
-                />
+                <TicketCard ticket={ticket} onClick={() => navigate(`/tickets/${ticket.id}`)} />
               </motion.div>
             ))
           )}

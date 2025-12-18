@@ -45,30 +45,30 @@ export function LoginPage() {
     <div className="min-h-screen relative flex items-center justify-center p-4 overflow-hidden">
       {/* Animated background circles */}
       <motion.div
-        animate={{ 
+        animate={{
           scale: [1, 1.1, 1],
-          y: [0, -20, 0]
+          y: [0, -20, 0],
         }}
-        transition={{ 
-          duration: 15, 
+        transition={{
+          duration: 15,
           repeat: Infinity,
-          ease: "easeInOut"
+          ease: 'easeInOut',
         }}
         className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-100/40 to-blue-300/40 rounded-full blur-3xl"
       />
       <motion.div
-        animate={{ 
+        animate={{
           scale: [1.1, 1, 1.1],
-          y: [0, 20, 0]
+          y: [0, 20, 0],
         }}
-        transition={{ 
-          duration: 20, 
+        transition={{
+          duration: 20,
           repeat: Infinity,
-          ease: "easeInOut"
+          ease: 'easeInOut',
         }}
         className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-blue-200/40 to-blue-400/40 rounded-full blur-3xl"
       />
-      
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -76,7 +76,7 @@ export function LoginPage() {
         className="w-full max-w-md relative z-10"
       >
         <Card className="glass-card p-8 shadow-2xl">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
@@ -85,7 +85,7 @@ export function LoginPage() {
             <div className="flex items-center justify-center gap-2 mb-2">
               <motion.div
                 animate={{ rotate: [0, 360] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
               >
                 <Sparkles className="h-6 w-6 text-blue-600" />
               </motion.div>
@@ -98,10 +98,7 @@ export function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             {error && (
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-              >
+              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
                 <Alert variant="destructive" className="glass">
                   <AlertCircle className="h-4 w-4" />
                   <AlertDescription>{error}</AlertDescription>
@@ -109,7 +106,7 @@ export function LoginPage() {
               </motion.div>
             )}
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
@@ -127,7 +124,7 @@ export function LoginPage() {
               />
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
@@ -145,7 +142,11 @@ export function LoginPage() {
                 className="glass-card border-white/50 focus:border-blue-400 transition-all duration-300"
                 required
               />
-              <button type="button" className="text-blue-600 hover:text-blue-700 transition-colors" onClick={() => navigate('/forgot-password')}>
+              <button
+                type="button"
+                className="text-blue-600 hover:text-blue-700 transition-colors"
+                onClick={() => navigate('/forgot-password')}
+              >
                 Mot de passe oublié ?
               </button>
             </motion.div>
@@ -157,15 +158,15 @@ export function LoginPage() {
               className="space-y-3"
             >
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Button 
-                  type="submit" 
-                  className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg shadow-blue-400/20 transition-all duration-300" 
+                <Button
+                  type="submit"
+                  className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg shadow-blue-400/20 transition-all duration-300"
                   disabled={loading}
                 >
                   {loading ? 'Connexion...' : 'Se connecter'}
                 </Button>
               </motion.div>
-              
+
               <div className="flex items-center gap-2 my-4">
                 <div className="h-px flex-1 bg-slate-200"></div>
                 <span className="text-sm text-slate-500">ou</span>
@@ -173,7 +174,7 @@ export function LoginPage() {
               </div>
 
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Button 
+                <Button
                   type="button"
                   variant="outline"
                   className="w-full border-blue-200 hover:border-blue-300 hover:bg-blue-50/50 text-blue-600 transition-all duration-300"

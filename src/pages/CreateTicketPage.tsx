@@ -4,7 +4,13 @@ import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Textarea } from '../components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
 import { Card } from '../components/ui/card';
 import { TicketPriority, Category } from '../types';
 import { toast } from 'sonner@2.0.3';
@@ -22,7 +28,8 @@ export function CreateTicketPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    categoryService.getAllCategories()
+    categoryService
+      .getAllCategories()
       .then(setCategories)
       .catch(() => toast.error('Impossible de charger les catégories'));
   }, []);
@@ -91,7 +98,7 @@ export function CreateTicketPage() {
                   <SelectValue placeholder="Sélectionnez une catégorie" />
                 </SelectTrigger>
                 <SelectContent>
-                  {categories.map(category => (
+                  {categories.map((category) => (
                     <SelectItem key={category.id} value={category.id}>
                       {category.name}
                     </SelectItem>
@@ -102,7 +109,10 @@ export function CreateTicketPage() {
 
             <div className="space-y-2">
               <Label htmlFor="priority">Priorité *</Label>
-              <Select value={priority} onValueChange={(value) => setPriority(value as TicketPriority)}>
+              <Select
+                value={priority}
+                onValueChange={(value) => setPriority(value as TicketPriority)}
+              >
                 <SelectTrigger id="priority">
                   <SelectValue />
                 </SelectTrigger>
@@ -138,10 +148,15 @@ export function CreateTicketPage() {
 
 function priorityToId(priority: TicketPriority): number {
   switch (priority) {
-    case 'basse': return 1;
-    case 'moyenne': return 2;
-    case 'haute': return 3;
-    case 'critique': return 4;
-    default: return 2;
+    case 'basse':
+      return 1;
+    case 'moyenne':
+      return 2;
+    case 'haute':
+      return 3;
+    case 'critique':
+      return 4;
+    default:
+      return 2;
   }
 }

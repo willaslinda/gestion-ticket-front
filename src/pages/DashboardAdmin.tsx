@@ -1,5 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BarChart, Bar, PieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend } from 'recharts';
+import {
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend,
+} from 'recharts';
 import { motion } from 'motion/react';
 import { Users, Ticket, AlertCircle, CheckCircle } from 'lucide-react';
 import { Card } from '../components/ui/card';
@@ -9,7 +20,7 @@ import { ticketService } from '../services/ticketService';
 import { userService } from '../services/userService';
 import { slaService } from '../services/slaService';
 import { categoryService } from '../services/categoryService';
-import { Ticket as TicketType, SLA as SLAType, User as UserType, Category } from '../types'
+import { Ticket as TicketType, SLA as SLAType, User as UserType, Category } from '../types';
 import { toast } from 'sonner';
 
 type DashboardStats = {
@@ -76,8 +87,8 @@ export function DashboardAdmin() {
 
   const stats = useMemo<DashboardStats>(() => {
     const totalTickets = tickets.length;
-    const resolved = tickets.filter(t => t.status === 'resolu').length;
-    const slaViolated = tickets.filter(t => {
+    const resolved = tickets.filter((t) => t.status === 'resolu').length;
+    const slaViolated = tickets.filter((t) => {
       if (!t.slaDeadline) return false;
       return new Date(t.slaDeadline) < new Date() && t.status !== 'resolu';
     }).length;
@@ -90,45 +101,45 @@ export function DashboardAdmin() {
     };
   }, [tickets, users, categories]);
 
-  const agents = useMemo(() => users.filter(u => u.role === 'agent'), [users]);
-  const clients = useMemo(() => users.filter(u => u.role === 'client'), [users]);
+  const agents = useMemo(() => users.filter((u) => u.role === 'agent'), [users]);
+  const clients = useMemo(() => users.filter((u) => u.role === 'client'), [users]);
 
   // Données pour le graphique par agent
   const ticketsByAgent = useMemo(() => {
     if (!agents.length) return [];
-    return agents.map(agent => {
+    return agents.map((agent) => {
       const agentId = String(agent.id);
       const rawName = (agent as any).nom ?? agent.name ?? '';
       const firstName = rawName.split(' ')[0] || 'Agent';
-      const agentTickets = tickets.filter(t => t.assignedTo === agentId);
+      const agentTickets = tickets.filter((t) => t.assignedTo === agentId);
       return {
         name: firstName,
         tickets: agentTickets.length,
-        resolved: agentTickets.filter(t => t.status === 'resolu').length,
+        resolved: agentTickets.filter((t) => t.status === 'resolu').length,
       };
     });
   }, [agents, tickets]);
 
-    const ticketsByStatus = useMemo(() => {
-      const statusConfig = [
-        { key: 'nouveau', label: 'Nouveau', color: '#2563eb' },
-        { key: 'en_cours', label: 'En cours', color: '#eab308' },
-        { key: 'en_attente', label: 'En attente', color: '#6b7280' },
-        { key: 'resolu', label: 'Résolu', color: '#22c55e' },
-        { key: 'ferme', label: 'Fermé', color: '#1f2937' },
-      ] as const;
-      return statusConfig.map(config => ({
-        name: config.label,
-        value: tickets.filter(t => t.status === config.key).length,
-        color: config.color,
-      }));
-    }, [tickets]);
-    
+  const ticketsByStatus = useMemo(() => {
+    const statusConfig = [
+      { key: 'nouveau', label: 'Nouveau', color: '#2563eb' },
+      { key: 'en_cours', label: 'En cours', color: '#eab308' },
+      { key: 'en_attente', label: 'En attente', color: '#6b7280' },
+      { key: 'resolu', label: 'Résolu', color: '#22c55e' },
+      { key: 'ferme', label: 'Fermé', color: '#1f2937' },
+    ] as const;
+    return statusConfig.map((config) => ({
+      name: config.label,
+      value: tickets.filter((t) => t.status === config.key).length,
+      color: config.color,
+    }));
+  }, [tickets]);
+
   const slaCompliance = useMemo(() => {
     if (!stats.totalTickets) return '0.0';
     return (((stats.totalTickets - stats.slaViolated) / stats.totalTickets) * 100).toFixed(1);
   }, [stats]);
-  
+
   if (!user) {
     return null;
   }
@@ -148,14 +159,10 @@ export function DashboardAdmin() {
   return (
     <div className="space-y-6">
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700">
-          {error}
-        </div>
+        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700">{error}</div>
       )}
       <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-gray-900 mb-2">
-          Tableau de bord Administrateur
-        </h2>
+        <h2 className="text-gray-900 mb-2">Tableau de bord Administrateur</h2>
         <p className="text-slate-600">Vue d'ensemble et statistiques globales</p>
       </motion.div>
 
@@ -166,7 +173,10 @@ export function DashboardAdmin() {
           transition={{ delay: 0.1 }}
           whileHover={{ y: -4, scale: 1.02 }}
         >
-          <Card className="p-6 cursor-pointer glass-card shadow-lg hover:shadow-xl transition-all duration-300 border-blue-200/30" onClick={() => navigate('/tickets')}>
+          <Card
+            className="p-6 cursor-pointer glass-card shadow-lg hover:shadow-xl transition-all duration-300 border-blue-200/30"
+            onClick={() => navigate('/tickets')}
+          >
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-slate-600 mb-1">Total tickets</p>
@@ -189,7 +199,10 @@ export function DashboardAdmin() {
           transition={{ delay: 0.2 }}
           whileHover={{ y: -4, scale: 1.02 }}
         >
-          <Card className="p-6 cursor-pointer glass-card shadow-lg hover:shadow-xl transition-all duration-300 border-purple-200/30" onClick={() => navigate('/users')}>
+          <Card
+            className="p-6 cursor-pointer glass-card shadow-lg hover:shadow-xl transition-all duration-300 border-purple-200/30"
+            onClick={() => navigate('/users')}
+          >
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-slate-600 mb-1">Utilisateurs</p>
@@ -217,7 +230,10 @@ export function DashboardAdmin() {
               <div>
                 <p className="text-slate-600 mb-1">Taux résolution</p>
                 <p className="text-slate-900">
-                  {stats.totalTickets ? ((stats.resolved / stats.totalTickets) * 100).toFixed(1) : '0.0'}%
+                  {stats.totalTickets
+                    ? ((stats.resolved / stats.totalTickets) * 100).toFixed(1)
+                    : '0.0'}
+                  %
                 </p>
               </div>
               <motion.div
@@ -237,7 +253,10 @@ export function DashboardAdmin() {
           transition={{ delay: 0.4 }}
           whileHover={{ y: -4, scale: 1.02 }}
         >
-          <Card className="p-6 cursor-pointer glass-card shadow-lg hover:shadow-xl transition-all duration-300 border-red-200/30" onClick={() => navigate('/sla')}>
+          <Card
+            className="p-6 cursor-pointer glass-card shadow-lg hover:shadow-xl transition-all duration-300 border-red-200/30"
+            onClick={() => navigate('/sla')}
+          >
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-slate-600 mb-1">Conformité SLA</p>
@@ -264,17 +283,17 @@ export function DashboardAdmin() {
         >
           <Card className="p-6 glass-card shadow-lg">
             <h3 className="text-slate-900 mb-4">Tickets par agent</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={ticketsByAgent}>
-              <XAxis dataKey="name" />
-              <YAxis />
-              <Tooltip />
-              <Legend />
-              <Bar dataKey="tickets" fill="#2563eb" name="Total" />
-              <Bar dataKey="resolved" fill="#22c55e" name="Résolus" />
-            </BarChart>
-          </ResponsiveContainer>
-        </Card>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={ticketsByAgent}>
+                <XAxis dataKey="name" />
+                <YAxis />
+                <Tooltip />
+                <Legend />
+                <Bar dataKey="tickets" fill="#2563eb" name="Total" />
+                <Bar dataKey="resolved" fill="#22c55e" name="Résolus" />
+              </BarChart>
+            </ResponsiveContainer>
+          </Card>
         </motion.div>
 
         <motion.div
@@ -314,7 +333,7 @@ export function DashboardAdmin() {
           transition={{ delay: 0.7 }}
           whileHover={{ y: -4, scale: 1.02 }}
         >
-          <Card 
+          <Card
             className="p-6 cursor-pointer glass-card shadow-lg hover:shadow-xl transition-all duration-300"
             onClick={() => navigate('/users')}
           >
@@ -338,7 +357,7 @@ export function DashboardAdmin() {
           transition={{ delay: 0.8 }}
           whileHover={{ y: -4, scale: 1.02 }}
         >
-          <Card 
+          <Card
             className="p-6 cursor-pointer glass-card shadow-lg hover:shadow-xl transition-all duration-300"
             onClick={() => navigate('/categories')}
           >
@@ -354,7 +373,7 @@ export function DashboardAdmin() {
           transition={{ delay: 0.9 }}
           whileHover={{ y: -4, scale: 1.02 }}
         >
-          <Card 
+          <Card
             className="p-6 cursor-pointer glass-card shadow-lg hover:shadow-xl transition-all duration-300"
             onClick={() => navigate('/sla')}
           >

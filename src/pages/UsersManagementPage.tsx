@@ -3,10 +3,22 @@ import { Plus, Edit, Trash2 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { DataTable } from '../components/DataTable';
 import { UserAvatar } from '../components/UserAvatar';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '../components/ui/dialog';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
 import { User, UserRole } from '../types';
 import { formatDate } from '../utils/helpers';
 import { toast } from 'sonner';
@@ -115,9 +127,9 @@ export function UsersManagementPage() {
         ? await userService.updateUser(String(editingUser.id), updatePayload)
         : await userService.createUser({ ...basePayload, mot_de_passe: formValues.password });
       const normalized = normalizeUser(saved);
-      setUsers(prev => {
+      setUsers((prev) => {
         if (editingUser) {
-          return prev.map(u => (u.id === editingUser.id ? normalized : u));
+          return prev.map((u) => (u.id === editingUser.id ? normalized : u));
         }
         return [normalized, ...prev];
       });
@@ -140,7 +152,7 @@ export function UsersManagementPage() {
   const [openedUserId, setOpenedUserId] = useState<string | null>(null);
   const handleDeleteConfirm = async (userId: string) => {
     await userService.deleteUser(userId);
-    setUsers(users.filter(u => u.id !== userId));
+    setUsers(users.filter((u) => u.id !== userId));
     toast.success('Utilisateur supprimé');
     setOpenedUserId(null);
   };
@@ -149,17 +161,17 @@ export function UsersManagementPage() {
     {
       key: 'avatar',
       label: '',
-      render: (user: User) => <UserAvatar user={user} size="sm" />
+      render: (user: User) => <UserAvatar user={user} size="sm" />,
     },
     {
       key: 'name',
       label: 'Nom',
-      render: (user: User) => user.name
+      render: (user: User) => user.name,
     },
     {
       key: 'email',
       label: 'Email',
-      render: (user: User) => user.email
+      render: (user: User) => user.email,
     },
     {
       key: 'role',
@@ -168,24 +180,29 @@ export function UsersManagementPage() {
         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-800 capitalize">
           {user.role}
         </span>
-      )
+      ),
     },
     {
       key: 'date_creation',
       label: 'Date création',
-      render: (user: User) => formatDate(user.date_creation)
+      render: (user: User) => formatDate(user.date_creation),
     },
     {
       key: 'actions',
       label: 'Actions',
       render: (user: User) => (
         <div className="flex gap-2">
-          <Button variant="ghost" size="sm" onClick={() => handleDeleteConfirm(user)} disabled={openedUserId !== null}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => handleDeleteConfirm(user)}
+            disabled={openedUserId !== null}
+          >
             <Edit className="h-4 w-4" />
           </Button>
           <ConfirmDeleteModal
             // open={openedUserId === user.id}
-            onOpenChange={open => {
+            onOpenChange={(open) => {
               setOpenedUserId(open ? user.id : null);
               if (open) setIsDialogOpen(false); // Ferme édition si suppression ouverte
             }}
@@ -193,7 +210,7 @@ export function UsersManagementPage() {
             entityName={user.name}
             onConfirm={async () => {
               await userService.deleteUser(user.id);
-              setUsers(users.filter(u => u.id !== user.id));
+              setUsers(users.filter((u) => u.id !== user.id));
               toast.success('Utilisateur supprimé');
               setOpenedUserId(null);
             }}
@@ -204,8 +221,8 @@ export function UsersManagementPage() {
             </Button>
           </ConfirmDeleteModal>
         </div>
-      )
-    }
+      ),
+    },
   ];
 
   return (
@@ -213,11 +230,16 @@ export function UsersManagementPage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-gray-900 mb-2">Gestion des utilisateurs</h2>
-          <p className="text-gray-600">{users.length} utilisateur{users.length > 1 ? 's' : ''}</p>
+          <p className="text-gray-600">
+            {users.length} utilisateur{users.length > 1 ? 's' : ''}
+          </p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={handleDialogChange}>
           <DialogTrigger asChild>
-            <Button onClick={openCreateDialog} className=" bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+            <Button
+              onClick={openCreateDialog}
+              className=" bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+            >
               <Plus className="h-4 w-4 mr-2" />
               Ajouter un utilisateur
             </Button>
@@ -225,7 +247,7 @@ export function UsersManagementPage() {
           <DialogContent className="glass-card border-2 border-gray-300">
             <DialogHeader>
               <DialogTitle>
-                {editingUser ? 'Modifier l\'utilisateur' : 'Nouvel utilisateur'}
+                {editingUser ? "Modifier l'utilisateur" : 'Nouvel utilisateur'}
               </DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSave} className="space-y-4">
@@ -235,7 +257,7 @@ export function UsersManagementPage() {
                   id="name"
                   name="name"
                   value={formValues.name}
-                  onChange={e => setFormValues(prev => ({ ...prev, name: e.target.value }))}
+                  onChange={(e) => setFormValues((prev) => ({ ...prev, name: e.target.value }))}
                   required
                 />
               </div>
@@ -246,13 +268,18 @@ export function UsersManagementPage() {
                   name="email"
                   type="email"
                   value={formValues.email}
-                  onChange={e => setFormValues(prev => ({ ...prev, email: e.target.value }))}
+                  onChange={(e) => setFormValues((prev) => ({ ...prev, email: e.target.value }))}
                   required
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="role">Rôle</Label>
-                <Select value={formValues.role} onValueChange={(value: UserRole) => setFormValues(prev => ({ ...prev, role: value }))}>
+                <Select
+                  value={formValues.role}
+                  onValueChange={(value: UserRole) =>
+                    setFormValues((prev) => ({ ...prev, role: value }))
+                  }
+                >
                   <SelectTrigger id="role">
                     <SelectValue placeholder="Choisir un rôle" />
                   </SelectTrigger>
@@ -272,18 +299,18 @@ export function UsersManagementPage() {
                   name="password"
                   type="password"
                   value={formValues.password}
-                  onChange={e => setFormValues(prev => ({ ...prev, password: e.target.value }))}
+                  onChange={(e) => setFormValues((prev) => ({ ...prev, password: e.target.value }))}
                   required={!editingUser}
                 />
               </div>
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
                 className="flex gap-4"
               >
-                <Button 
-                  type="submit" 
+                <Button
+                  type="submit"
                   className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
                 >
                   Sauvegarder

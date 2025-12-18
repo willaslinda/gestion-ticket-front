@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const BASE_URL = 'http://localhost:4000/api'; // Ajustez selon votre configuration serveur
+// const BASE_URL = 'http://localhost:4000/api'; // Ajustez selon votre configuration serveur
+const BASE_URL = 'https://gestion-ticket-back-xadz.onrender.com/api';
 
 const api = axios.create({
   baseURL: BASE_URL,
@@ -38,10 +39,12 @@ api.interceptors.response.use(
           break;
         case 403:
           // Interdit - Problème d'autorisation
-          throw new Error('Vous n\'avez pas les permissions nécessaires pour effectuer cette action');
+          throw new Error(
+            "Vous n'avez pas les permissions nécessaires pour effectuer cette action"
+          );
         case 404:
           // Non trouvé
-          throw new Error('La ressource demandée n\'existe pas');
+          throw new Error("La ressource demandée n'existe pas");
         case 422:
           // Erreur de validation
           if (error.response.data?.errors) {
@@ -58,7 +61,9 @@ api.interceptors.response.use(
       }
     } else if (error.request) {
       // La requête a été faite mais aucune réponse n'a été reçue
-      throw new Error('Impossible de joindre le serveur. Veuillez vérifier votre connexion internet.');
+      throw new Error(
+        'Impossible de joindre le serveur. Veuillez vérifier votre connexion internet.'
+      );
     } else {
       // Une erreur s'est produite lors de la configuration de la requête
       throw new Error('Une erreur est survenue lors de la préparation de la requête.');

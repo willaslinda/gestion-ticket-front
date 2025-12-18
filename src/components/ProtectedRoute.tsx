@@ -25,11 +25,7 @@ export function ProtectedRoute({ allowedRoles, children }: ProtectedRouteProps) 
     }
   }
 
-  return (
-    <Layout>
-      {children || <Outlet />}
-    </Layout>
-  );
+  return <Layout>{children || <Outlet />}</Layout>;
 }
 
 // Route publique (login, register)

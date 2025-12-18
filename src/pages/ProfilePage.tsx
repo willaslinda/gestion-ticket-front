@@ -54,11 +54,7 @@ export function ProfilePage() {
             <h3 className="text-gray-900 mb-1">{displayName}</h3>
             <p className="text-gray-600 capitalize">{user.role}</p>
           </div>
-          {!isEditing && (
-            <Button onClick={() => setIsEditing(true)}>
-              Modifier
-            </Button>
-          )}
+          {!isEditing && <Button onClick={() => setIsEditing(true)}>Modifier</Button>}
         </div>
 
         {isEditing ? (
@@ -73,7 +69,12 @@ export function ProfilePage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Nouveau mot de passe</Label>
-              <Input id="password" name="mot_de_passe" type="password" placeholder="Laisser vide pour ne pas changer" />
+              <Input
+                id="password"
+                name="mot_de_passe"
+                type="password"
+                placeholder="Laisser vide pour ne pas changer"
+              />
             </div>
             <div className="flex gap-4">
               <Button type="submit">Sauvegarder</Button>

@@ -35,7 +35,7 @@ export const authService = {
   login: async (credentials: LoginCredentials): Promise<LoginResponse> => {
     const response = await api.post<LoginResponse>('/auth/login', {
       email: credentials.email,
-      mot_de_passe: credentials.password
+      mot_de_passe: credentials.password,
     });
     const data = response.data;
     if (data && data.token) {
@@ -49,7 +49,7 @@ export const authService = {
       email: data.email,
       nom: data.nom,
       mot_de_passe: data.password,
-      role: data.role || 'client'
+      role: data.role || 'client',
     });
     return response.data;
   },

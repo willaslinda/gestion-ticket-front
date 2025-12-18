@@ -11,7 +11,7 @@ export function UserAvatar({ user, size = 'md' }: UserAvatarProps) {
   const sizeClasses = {
     sm: 'h-8 w-8',
     md: 'h-10 w-10',
-    lg: 'h-12 w-12'
+    lg: 'h-12 w-12',
   };
 
   if (!user) {
@@ -25,9 +25,7 @@ export function UserAvatar({ user, size = 'md' }: UserAvatarProps) {
   return (
     <Avatar className={sizeClasses[size]}>
       <AvatarImage src={user.avatar} alt={user.nom} />
-      <AvatarFallback className="bg-blue-600 text-white">
-        {getInitials(user.nom)}
-      </AvatarFallback>
+      <AvatarFallback className="bg-blue-600 text-white">{getInitials(user.nom)}</AvatarFallback>
     </Avatar>
   );
 }

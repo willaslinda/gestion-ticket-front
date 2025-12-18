@@ -75,7 +75,7 @@ export function formatDate(date: string | Date): string {
     month: '2-digit',
     year: 'numeric',
     hour: '2-digit',
-    minute: '2-digit'
+    minute: '2-digit',
   }).format(dateObject);
 }
 
@@ -87,11 +87,11 @@ export function formatRelativeTime(dateString: string): string {
   const diffInHours = Math.floor(diffInMs / (1000 * 60 * 60));
   const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
 
-  if (diffInMinutes < 1) return 'À l\'instant';
+  if (diffInMinutes < 1) return "À l'instant";
   if (diffInMinutes < 60) return `Il y a ${diffInMinutes} min`;
   if (diffInHours < 24) return `Il y a ${diffInHours}h`;
   if (diffInDays < 7) return `Il y a ${diffInDays}j`;
-  
+
   return formatDate(dateString);
 }
 
@@ -113,7 +113,7 @@ export function calculateSLARemaining(deadline?: string): {
     return {
       remaining: 'Expiré',
       isExpired: true,
-      percentage: 0
+      percentage: 0,
     };
   }
 
@@ -122,7 +122,7 @@ export function calculateSLARemaining(deadline?: string): {
     return {
       remaining: `${minutes} min`,
       isExpired: false,
-      percentage: 10
+      percentage: 10,
     };
   }
 
@@ -130,7 +130,7 @@ export function calculateSLARemaining(deadline?: string): {
     return {
       remaining: `${Math.floor(diffInHours)}h`,
       isExpired: false,
-      percentage: diffInHours > 4 ? 50 : 20
+      percentage: diffInHours > 4 ? 50 : 20,
     };
   }
 
@@ -138,7 +138,7 @@ export function calculateSLARemaining(deadline?: string): {
   return {
     remaining: `${days}j`,
     isExpired: false,
-    percentage: 80
+    percentage: 80,
   };
 }
 
@@ -146,7 +146,7 @@ export function getInitials(name?: string): string {
   if (!name) return '??';
   return name
     .split(' ')
-    .map(n => n[0])
+    .map((n) => n[0])
     .join('')
     .toUpperCase()
     .slice(0, 2);
@@ -157,7 +157,10 @@ export function getInitials(name?: string): string {
  * - Compare les `clientId` de façon sûre en les convertissant en chaîne.
  * - Retourne un tableau vide si `tickets` est falsy ou `clientId` absent.
  */
-export function filterTicketsForClient(tickets: Ticket[] | undefined | null, clientId?: string | number | null): Ticket[] {
+export function filterTicketsForClient(
+  tickets: Ticket[] | undefined | null,
+  clientId?: string | number | null
+): Ticket[] {
   if (!tickets || clientId == null) return [];
-  return tickets.filter(t => String(t.clientId) === String(clientId));
+  return tickets.filter((t) => String(t.clientId) === String(clientId));
 }

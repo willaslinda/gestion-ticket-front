@@ -53,7 +53,8 @@ export function CommentBox({ ticketId, onCommentAdded }: CommentBoxProps) {
         await fetchComments();
         onCommentAdded?.();
       } catch (err: any) {
-        const errorMessage = err?.response?.data?.message || err?.message || 'Erreur lors de l\'ajout du commentaire';
+        const errorMessage =
+          err?.response?.data?.message || err?.message || "Erreur lors de l'ajout du commentaire";
         setError(errorMessage);
         console.error('Failed to add comment:', err);
       }
@@ -72,7 +73,7 @@ export function CommentBox({ ticketId, onCommentAdded }: CommentBoxProps) {
 
   const handleSaveEdit = async (commentId: string) => {
     if (!editContent.trim()) return;
-    
+
     try {
       setError(null);
       await commentService.updateComment(commentId, editContent.trim());
@@ -80,7 +81,10 @@ export function CommentBox({ ticketId, onCommentAdded }: CommentBoxProps) {
       setEditContent('');
       await fetchComments();
     } catch (err: any) {
-      const errorMessage = err?.response?.data?.message || err?.message || 'Erreur lors de la mise à jour du commentaire';
+      const errorMessage =
+        err?.response?.data?.message ||
+        err?.message ||
+        'Erreur lors de la mise à jour du commentaire';
       setError(errorMessage);
       console.error('Failed to update comment:', err);
     }
@@ -90,13 +94,16 @@ export function CommentBox({ ticketId, onCommentAdded }: CommentBoxProps) {
     if (!confirm('Êtes-vous sûr de vouloir supprimer ce commentaire ?')) {
       return;
     }
-    
+
     try {
       setError(null);
       await commentService.deleteComment(commentId);
       await fetchComments();
     } catch (err: any) {
-      const errorMessage = err?.response?.data?.message || err?.message || 'Erreur lors de la suppression du commentaire';
+      const errorMessage =
+        err?.response?.data?.message ||
+        err?.message ||
+        'Erreur lors de la suppression du commentaire';
       setError(errorMessage);
       console.error('Failed to delete comment:', err);
     }
@@ -125,25 +132,24 @@ export function CommentBox({ ticketId, onCommentAdded }: CommentBoxProps) {
         </div>
       ) : (
         <div className="space-y-4">
-          {comments.map(comment => {
-            const authorUser: User =
-              comment.author
-                ? {
-                    id: comment.author.id,
-                    email: comment.author.email,
-                    nom: comment.author.nom ?? comment.author.name ?? 'Utilisateur',
-                    name: comment.author.name ?? comment.author.nom,
-                    role: comment.author.role,
-                    date_creation: comment.author.date_creation ?? new Date().toISOString(),
-                  }
-                : {
-                    id: Number(comment.userId),
-                    email: '',
-                    nom: 'Utilisateur',
-                    name: 'Utilisateur',
-                    role: currentUser?.role ?? 'client',
-                    date_creation: new Date().toISOString(),
-                  };
+          {comments.map((comment) => {
+            const authorUser: User = comment.author
+              ? {
+                  id: comment.author.id,
+                  email: comment.author.email,
+                  nom: comment.author.nom ?? comment.author.name ?? 'Utilisateur',
+                  name: comment.author.name ?? comment.author.nom,
+                  role: comment.author.role,
+                  date_creation: comment.author.date_creation ?? new Date().toISOString(),
+                }
+              : {
+                  id: Number(comment.userId),
+                  email: '',
+                  nom: 'Utilisateur',
+                  name: 'Utilisateur',
+                  role: currentUser?.role ?? 'client',
+                  date_creation: new Date().toISOString(),
+                };
             const isEditing = editingId === comment.id;
             const canEdit = canEditOrDelete(comment);
 
@@ -156,7 +162,9 @@ export function CommentBox({ ticketId, onCommentAdded }: CommentBoxProps) {
                       <span className="text-gray-900 font-medium">
                         {authorUser.name ?? authorUser.nom}
                       </span>
-                      <span className="text-gray-500 text-sm">{formatRelativeTime(comment.createdAt)}</span>
+                      <span className="text-gray-500 text-sm">
+                        {formatRelativeTime(comment.createdAt)}
+                      </span>
                     </div>
                     {canEdit && !isEditing && (
                       <div className="flex items-center gap-2">
@@ -187,11 +195,7 @@ export function CommentBox({ ticketId, onCommentAdded }: CommentBoxProps) {
                         className="min-h-20"
                       />
                       <div className="flex justify-end gap-2">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={handleCancelEdit}
-                        >
+                        <Button variant="ghost" size="sm" onClick={handleCancelEdit}>
                           <X className="h-4 w-4 mr-1" />
                           Annuler
                         </Button>

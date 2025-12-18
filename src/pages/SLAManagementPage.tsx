@@ -3,7 +3,13 @@ import { Plus, Edit, Trash2, Clock, AlertCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card } from '../components/ui/card';
 import { DataTable } from '../components/DataTable';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '../components/ui/dialog';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { SLA, Ticket } from '../types';
@@ -26,7 +32,7 @@ export function SLAManagementPage() {
       setLoading(true);
       const [slasData, ticketsData] = await Promise.all([
         slaService.getAllSLAs(),
-        ticketService.getAllTickets()
+        ticketService.getAllTickets(),
       ]);
       setSlas(Array.isArray(slasData) ? slasData : []);
       setTickets(Array.isArray(ticketsData) ? ticketsData : []);
@@ -74,9 +80,9 @@ export function SLAManagementPage() {
       : slaService.createSLA(payload);
     request
       .then((saved) => {
-        setSlas(prev => {
+        setSlas((prev) => {
           if (editingSLA) {
-            return prev.map(s => s.id === editingSLA.id ? saved : s);
+            return prev.map((s) => (s.id === editingSLA.id ? saved : s));
           }
           return [saved, ...prev];
         });
@@ -90,11 +96,12 @@ export function SLAManagementPage() {
   };
 
   const totalTickets = tickets.length;
-  const slaViolated = tickets.filter(t => {
+  const slaViolated = tickets.filter((t) => {
     if (!t.slaDeadline) return false;
     return new Date(t.slaDeadline) < new Date() && t.status !== 'resolu';
   }).length;
-  const slaCompliance = totalTickets > 0 ? ((totalTickets - slaViolated) / totalTickets * 100).toFixed(1) : '0';
+  const slaCompliance =
+    totalTickets > 0 ? (((totalTickets - slaViolated) / totalTickets) * 100).toFixed(1) : '0';
 
   const priorityLabels: Record<string, string> = {
     '1': 'basse',
@@ -107,47 +114,57 @@ export function SLAManagementPage() {
     {
       key: 'name',
       label: 'Nom',
-      render: (sla: SLA) => sla.name
+      render: (sla: SLA) => sla.name,
     },
     {
       key: 'description',
       label: 'Description',
       render: (sla: SLA) =>
-        sla.description ? <span className="text-sm text-gray-700">{sla.description}</span> : <span className="text-gray-400">—</span>
+        sla.description ? (
+          <span className="text-sm text-gray-700">{sla.description}</span>
+        ) : (
+          <span className="text-gray-400">—</span>
+        ),
     },
     {
       key: 'maxResponseTime',
       label: 'Temps de réponse max',
-      render: (sla: SLA) => `${sla.maxResponseTime}h`
+      render: (sla: SLA) => `${sla.maxResponseTime}h`,
     },
     {
       key: 'maxResolutionTime',
       label: 'Temps de résolution max',
-      render: (sla: SLA) => `${sla.maxResolutionTime}h`
+      render: (sla: SLA) => `${sla.maxResolutionTime}h`,
     },
     {
       key: 'priorityId',
       label: 'Priorité',
       render: (sla: SLA) => {
-        const label = sla.priorityLabel ?? (sla.priorityId ? priorityLabels[sla.priorityId] : undefined);
+        const label =
+          sla.priorityLabel ?? (sla.priorityId ? priorityLabels[sla.priorityId] : undefined);
         return label ? (
           <span className="capitalize">{label}</span>
         ) : (
           <span className="text-gray-400">Toutes</span>
         );
-      }
+      },
     },
     {
       key: 'actions',
       label: 'Actions',
       render: (sla: SLA) => (
         <div className="flex gap-2">
-          <Button variant="ghost" size="sm" onClick={() => handleDeleteConfirm(sla)} disabled={openedSlaId !== null}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => handleDeleteConfirm(sla)}
+            disabled={openedSlaId !== null}
+          >
             <Edit className="h-4 w-4" />
           </Button>
           <ConfirmDeleteModal
             // open={openedSlaId === sla.id}
-            onOpenChange={open => {
+            onOpenChange={(open) => {
               setOpenedSlaId(open ? sla.id : null);
               if (open) setIsDialogOpen(false);
             }}
@@ -155,7 +172,7 @@ export function SLAManagementPage() {
             entityName={sla.name}
             onConfirm={async () => {
               await slaService.deleteSLA(sla.id);
-              setSlas(slas.filter(s => s.id !== sla.id));
+              setSlas(slas.filter((s) => s.id !== sla.id));
               toast.success('SLA supprimé');
               setOpenedSlaId(null);
             }}
@@ -166,8 +183,8 @@ export function SLAManagementPage() {
             </Button>
           </ConfirmDeleteModal>
         </div>
-      )
-    }
+      ),
+    },
   ];
 
   return (
@@ -223,7 +240,10 @@ export function SLAManagementPage() {
               Rafraîchir
             </Button> */}
             <DialogTrigger asChild>
-              <Button onClick={() => setEditingSLA(null)} className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+              <Button
+                onClick={() => setEditingSLA(null)}
+                className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+              >
                 <Plus className="h-4 w-4 mr-2" />
                 Ajouter un SLA
               </Button>
@@ -231,9 +251,7 @@ export function SLAManagementPage() {
           </div>
           <DialogContent className="glass-card border-2 border-gray-300">
             <DialogHeader>
-              <DialogTitle>
-                {editingSLA ? 'Modifier le SLA' : 'Nouveau SLA'}
-              </DialogTitle>
+              <DialogTitle>{editingSLA ? 'Modifier le SLA' : 'Nouveau SLA'}</DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSave} className="space-y-4">
               <div className="space-y-2">
@@ -287,7 +305,11 @@ export function SLAManagementPage() {
                 </select>
               </div>
               <div className="flex gap-4">
-                <Button type="submit" className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700" disabled={submitting}>
+                <Button
+                  type="submit"
+                  className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  disabled={submitting}
+                >
                   {submitting ? 'Enregistrement...' : 'Sauvegarder'}
                 </Button>
                 <Button
@@ -307,9 +329,7 @@ export function SLAManagementPage() {
       </div>
 
       {loading ? (
-        <div className="border rounded-lg p-6 text-center text-gray-500">
-          Chargement des SLA...
-        </div>
+        <div className="border rounded-lg p-6 text-center text-gray-500">Chargement des SLA...</div>
       ) : (
         <DataTable
           data={slas}

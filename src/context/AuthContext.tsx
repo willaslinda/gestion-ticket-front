@@ -9,7 +9,9 @@ interface AuthContextType {
   logout: () => void;
   isAuthenticated: boolean;
   isLoading: boolean;
-  updateProfile?: (data: Partial<{ nom: string; email: string; mot_de_passe: string }>) => Promise<any>;
+  updateProfile?: (
+    data: Partial<{ nom: string; email: string; mot_de_passe: string }>
+  ) => Promise<any>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -49,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           email: response.user.email,
           nom: response.user.nom,
           role: response.user.role as UserRole,
-          date_creation: new Date().toISOString()
+          date_creation: new Date().toISOString(),
         };
         setUser(userData);
         return true;
@@ -66,10 +68,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   };
 
-  const updateProfile = async (data: Partial<{ nom: string; email: string; mot_de_passe: string }>) => {
+  const updateProfile = async (
+    data: Partial<{ nom: string; email: string; mot_de_passe: string }>
+  ) => {
     if (!user) throw new Error('Utilisateur non connecté');
     const id = (user as any).id || (user as any).ID;
-    if (!id) throw new Error('Impossible de déterminer l\'identifiant utilisateur');
+    if (!id) throw new Error("Impossible de déterminer l'identifiant utilisateur");
     try {
       const updated = await userService.updateUser(id, data as any);
       const userData = {
@@ -88,7 +92,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isAuthenticated: !!user, isLoading, updateProfile }}>
+    <AuthContext.Provider
+      value={{ user, login, logout, isAuthenticated: !!user, isLoading, updateProfile }}
+    >
       {isLoading ? (
         // Vous pouvez ajouter ici un composant de chargement
         <div>Chargement...</div>

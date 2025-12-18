@@ -8,7 +8,7 @@ interface BadgeStatutProps {
 
 export function BadgeStatut({ status }: BadgeStatutProps) {
   return (
-    <motion.span 
+    <motion.span
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       whileHover={{ scale: 1.05 }}

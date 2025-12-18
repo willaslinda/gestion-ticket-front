@@ -2,14 +2,7 @@ import { useState } from 'react';
 import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from './ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
 
 interface Column<T> {
   key: string;
@@ -30,14 +23,14 @@ export function DataTable<T extends { id: string | number }>({
   columns,
   searchKey,
   onRowClick,
-  itemsPerPage = 10
+  itemsPerPage = 10,
 }: DataTableProps<T>) {
   const safeData = Array.isArray(data) ? data : ([] as T[]);
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
   const filteredData = searchKey
-    ? safeData.filter(item =>
+    ? safeData.filter((item) =>
         String(item?.[searchKey] ?? '')
           .toLowerCase()
           .includes(searchTerm.toLowerCase())
@@ -69,7 +62,7 @@ export function DataTable<T extends { id: string | number }>({
         <Table>
           <TableHeader>
             <TableRow>
-              {columns.map(column => (
+              {columns.map((column) => (
                 <TableHead key={column.key}>{column.label}</TableHead>
               ))}
             </TableRow>
@@ -82,13 +75,13 @@ export function DataTable<T extends { id: string | number }>({
                 </TableCell>
               </TableRow>
             ) : (
-              paginatedData.map(item => (
+              paginatedData.map((item) => (
                 <TableRow
                   key={String(item.id)}
                   className={onRowClick ? 'cursor-pointer hover:bg-gray-50' : ''}
                   onClick={() => onRowClick?.(item)}
                 >
-                  {columns.map(column => (
+                  {columns.map((column) => (
                     <TableCell key={column.key}>
                       {column.render
                         ? column.render(item)
@@ -105,13 +98,14 @@ export function DataTable<T extends { id: string | number }>({
       {totalPages > 1 && (
         <div className="flex items-center justify-between">
           <p className="text-gray-500">
-            Affichage {startIndex + 1}-{Math.min(startIndex + itemsPerPage, filteredData.length)} sur {filteredData.length}
+            Affichage {startIndex + 1}-{Math.min(startIndex + itemsPerPage, filteredData.length)}{' '}
+            sur {filteredData.length}
           </p>
           <div className="flex gap-2">
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
             >
               <ChevronLeft className="h-4 w-4" />
@@ -119,7 +113,7 @@ export function DataTable<T extends { id: string | number }>({
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
             >
               <ChevronRight className="h-4 w-4" />

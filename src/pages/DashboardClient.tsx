@@ -17,8 +17,9 @@ export function DashboardClient() {
 
   useEffect(() => {
     let mounted = true;
-    ticketService.getAllTickets()
-      .then(list => {
+    ticketService
+      .getAllTickets()
+      .then((list) => {
         if (!mounted) return;
         setTickets(Array.isArray(list) ? list : []);
       })
@@ -26,33 +27,33 @@ export function DashboardClient() {
         if (!mounted) return;
         setTickets([]);
       });
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   const myTickets = filterTicketsForClient(tickets, user?.id);
-  
+
   const stats = {
     total: myTickets.length,
-    enCours: myTickets.filter(t => t.status === 'en_cours').length,
-    resolu: myTickets.filter(t => t.status === 'resolu').length,
+    enCours: myTickets.filter((t) => t.status === 'en_cours').length,
+    resolu: myTickets.filter((t) => t.status === 'resolu').length,
   };
 
   const displayName = user.name || (user as any).nom || '';
   return (
     <div className="space-y-6">
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         className="flex items-center justify-between"
       >
         <div>
-          <h2 className="text-gray-900 mb-2">
-            Bienvenue, {displayName}
-          </h2>
+          <h2 className="text-gray-900 mb-2">Bienvenue, {displayName}</h2>
           <p className="text-slate-600">Gérez vos demandes de support</p>
         </div>
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-          <Button 
+          <Button
             onClick={() => navigate('/tickets/create')}
             className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg shadow-blue-500/30"
           >
@@ -75,7 +76,7 @@ export function DashboardClient() {
                 <p className="text-slate-600 mb-1">Total</p>
                 <p className="text-slate-900">{stats.total}</p>
               </div>
-              <motion.div 
+              <motion.div
                 whileHover={{ rotate: 360 }}
                 transition={{ duration: 0.5 }}
                 className="h-12 w-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30"
@@ -98,7 +99,7 @@ export function DashboardClient() {
                 <p className="text-slate-600 mb-1">En cours</p>
                 <p className="text-slate-900">{stats.enCours}</p>
               </div>
-              <motion.div 
+              <motion.div
                 whileHover={{ rotate: 360 }}
                 transition={{ duration: 0.5 }}
                 className="h-12 w-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center shadow-lg shadow-yellow-500/30"
@@ -121,7 +122,7 @@ export function DashboardClient() {
                 <p className="text-slate-600 mb-1">Résolus</p>
                 <p className="text-slate-900">{stats.resolu}</p>
               </div>
-              <motion.div 
+              <motion.div
                 whileHover={{ rotate: 360 }}
                 transition={{ duration: 0.5 }}
                 className="h-12 w-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-green-500/30"
@@ -133,11 +134,7 @@ export function DashboardClient() {
         </motion.div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4 }}
-      >
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
         <h3 className="text-slate-900 mb-4">Mes tickets récents</h3>
         <div className="grid grid-cols-1 gap-4">
           {myTickets.length === 0 ? (
@@ -149,7 +146,7 @@ export function DashboardClient() {
               <Card className="p-8 text-center bg-white shadow-lg">
                 <p className="text-slate-500 mb-4">Vous n'avez aucun ticket</p>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button 
+                  <Button
                     onClick={() => navigate('/tickets/create')}
                     className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg shadow-blue-500/30"
                   >
@@ -167,10 +164,7 @@ export function DashboardClient() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.5 + index * 0.05 }}
               >
-                <TicketCard
-                  ticket={ticket}
-                  onClick={() => navigate(`/tickets/${ticket.id}`)}
-                />
+                <TicketCard ticket={ticket} onClick={() => navigate(`/tickets/${ticket.id}`)} />
               </motion.div>
             ))
           )}

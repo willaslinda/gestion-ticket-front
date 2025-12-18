@@ -13,7 +13,7 @@ export const categoryService = {
       ? data.map((c: any) => ({
           id: String(c.id),
           name: c.nom,
-          description: c.description ?? ''
+          description: c.description ?? '',
         }))
       : [];
   },
@@ -23,7 +23,7 @@ export const categoryService = {
     return {
       id: String(data.id),
       name: data.nom,
-      description: data.description ?? ''
+      description: data.description ?? '',
     };
   },
 
@@ -33,7 +33,7 @@ export const categoryService = {
     return {
       id: String(created.id),
       name: created.nom,
-      description: created.description ?? ''
+      description: created.description ?? '',
     };
   },
 

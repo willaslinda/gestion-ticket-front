@@ -1,14 +1,14 @@
 import { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Ticket, 
-  Users, 
-  Settings, 
+import {
+  LayoutDashboard,
+  Ticket,
+  Users,
+  Settings,
   LogOut,
   FolderKanban,
   Clock,
-  User
+  User,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
@@ -27,14 +27,32 @@ export function Layout({ children }: LayoutProps) {
   if (!user) return null;
 
   const navigation = [
-    { id: 'dashboard', label: 'Tableau de bord', icon: LayoutDashboard, path: `/dashboard-${user.role}`, roles: ['client', 'agent', 'admin'] },
-    { id: 'tickets', label: 'Tickets', icon: Ticket, path: '/tickets', roles: ['client', 'agent', 'admin'] },
+    {
+      id: 'dashboard',
+      label: 'Tableau de bord',
+      icon: LayoutDashboard,
+      path: `/dashboard-${user.role}`,
+      roles: ['client', 'agent', 'admin'],
+    },
+    {
+      id: 'tickets',
+      label: 'Tickets',
+      icon: Ticket,
+      path: '/tickets',
+      roles: ['client', 'agent', 'admin'],
+    },
     { id: 'users', label: 'Utilisateurs', icon: Users, path: '/users', roles: ['admin'] },
-    { id: 'categories', label: 'Catégories', icon: FolderKanban, path: '/categories', roles: ['admin'] },
+    {
+      id: 'categories',
+      label: 'Catégories',
+      icon: FolderKanban,
+      path: '/categories',
+      roles: ['admin'],
+    },
     { id: 'sla', label: 'SLA', icon: Clock, path: '/sla', roles: ['admin'] },
   ];
 
-  const filteredNavigation = navigation.filter(item => item.roles.includes(user.role));
+  const filteredNavigation = navigation.filter((item) => item.roles.includes(user.role));
 
   const handleLogout = () => {
     logout();
@@ -45,12 +63,12 @@ export function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen">
       {/* Sidebar */}
-      <motion.aside 
+      <motion.aside
         initial={{ x: -280 }}
         animate={{ x: 0 }}
         className="fixed left-0 top-0 h-full w-64 bg-white flex flex-col shadow-xl z-20"
       >
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
@@ -65,7 +83,7 @@ export function Layout({ children }: LayoutProps) {
           {filteredNavigation.map((item, index) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path;
-            
+
             return (
               <motion.button
                 key={item.id}
@@ -117,23 +135,21 @@ export function Layout({ children }: LayoutProps) {
       {/* Main content */}
       <div className="ml-64">
         {/* Topbar */}
-        <motion.header 
+        <motion.header
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           className="sticky top-0 z-10 glass backdrop-blur-xl border-b border-white/30"
         >
           <div className="flex items-center justify-between px-8 py-4">
-            <div className="flex-1">
-              {/* Espace pour titre de page ou breadcrumb */}
-            </div>
-            
+            <div className="flex-1">{/* Espace pour titre de page ou breadcrumb */}</div>
+
             <div className="flex items-center gap-4">
-              <NotificationDropdown 
-                onNotificationClick={(ticketId) => navigate(`/tickets/${ticketId}`)} 
+              <NotificationDropdown
+                onNotificationClick={(ticketId) => navigate(`/tickets/${ticketId}`)}
                 onIconClick={() => navigate('/notifications')}
               />
-              
-              <motion.div 
+
+              <motion.div
                 whileHover={{ scale: 1.02 }}
                 className="flex items-center gap-3 pl-4 border-l border-slate-200"
               >
@@ -143,8 +159,8 @@ export function Layout({ children }: LayoutProps) {
                   className="cursor-pointer hover:opacity-80 transition-opacity"
                 >
                   <div>
-                  <p className="text-slate-900">{displayName}</p>
-                  <p className="text-slate-500 capitalize">{user.role}</p>
+                    <p className="text-slate-900">{displayName}</p>
+                    <p className="text-slate-500 capitalize">{user.role}</p>
                   </div>
                 </button>
               </motion.div>

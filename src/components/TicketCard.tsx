@@ -2,7 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Ticket } from '../types';
 import { motion } from 'motion/react';
 import { BadgeStatut } from './BadgeStatut';
-import { getPriorityColor, getPriorityLabel, formatDate, calculateSLARemaining } from '../utils/helpers';
+import {
+  getPriorityColor,
+  getPriorityLabel,
+  formatDate,
+  calculateSLARemaining,
+} from '../utils/helpers';
 import { Card } from './ui/card';
 import { Clock, AlertCircle } from 'lucide-react';
 import { categoryService } from '../services/categoryService';
@@ -33,7 +38,9 @@ export function TicketCard({ ticket, onClick }: TicketCardProps) {
       }
     };
     load();
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+    };
   }, [ticket.categoryId]);
 
   return (
@@ -42,7 +49,7 @@ export function TicketCard({ ticket, onClick }: TicketCardProps) {
       whileTap={{ scale: 0.99 }}
       transition={{ duration: 0.2 }}
     >
-      <Card 
+      <Card
         className="p-4 border-white hover:shadow-xl transition-all duration-300 cursor-pointer border-slate-200/50 group"
         onClick={onClick}
       >
@@ -52,31 +59,33 @@ export function TicketCard({ ticket, onClick }: TicketCardProps) {
               <span className="text-slate-500">{ticket.id}</span>
               <BadgeStatut status={ticket.status} />
             </div>
-            <h3 className="text-slate-900 mb-1 truncate group-hover:text-blue-600 transition-colors">{ticket.title}</h3>
+            <h3 className="text-slate-900 mb-1 truncate group-hover:text-blue-600 transition-colors">
+              {ticket.title}
+            </h3>
             <p className="text-slate-500 line-clamp-2">{ticket.description}</p>
           </div>
         </div>
 
         <div className="flex items-center justify-between gap-4 mt-4">
           <div className="flex items-center gap-4">
-            <motion.span 
+            <motion.span
               whileHover={{ scale: 1.05 }}
               className={`inline-flex items-center px-2.5 py-1 rounded-lg border shadow-sm ${getPriorityColor(ticket.priority)}`}
             >
               {getPriorityLabel(ticket.priority)}
             </motion.span>
             {ticket.categoryId && (
-              <span className="text-slate-500 px-2.5 py-1 bg-slate-100/50 rounded-lg">{categoryName ?? '...'}</span>
+              <span className="text-slate-500 px-2.5 py-1 bg-slate-100/50 rounded-lg">
+                {categoryName ?? '...'}
+              </span>
             )}
           </div>
-          
+
           {ticket.slaDeadline && (
-            <motion.div 
+            <motion.div
               whileHover={{ scale: 1.05 }}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-lg ${
-                sla.isExpired 
-                  ? 'bg-red-50 text-red-600' 
-                  : 'bg-slate-100 text-slate-600'
+                sla.isExpired ? 'bg-red-50 text-red-600' : 'bg-slate-100 text-slate-600'
               }`}
             >
               {sla.isExpired ? <AlertCircle className="h-4 w-4" /> : <Clock className="h-4 w-4" />}

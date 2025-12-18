@@ -35,7 +35,11 @@ export function TicketsListPage() {
     <div className="space-y-6">
       <div>
         <h2 className="text-gray-900 mb-2">Tous les tickets</h2>
-        {!isLoading && <p className="text-gray-600">{tickets.length} ticket{tickets.length > 1 ? 's' : ''}</p>}
+        {!isLoading && (
+          <p className="text-gray-600">
+            {tickets.length} ticket{tickets.length > 1 ? 's' : ''}
+          </p>
+        )}
       </div>
 
       {isLoading ? (
@@ -52,7 +56,7 @@ export function TicketsListPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4">
-          {tickets.map(ticket => (
+          {tickets.map((ticket) => (
             <TicketCard
               key={ticket.id}
               ticket={ticket}

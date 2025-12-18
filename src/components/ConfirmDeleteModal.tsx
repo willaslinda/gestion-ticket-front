@@ -40,13 +40,15 @@ export function ConfirmDeleteModal({
           <AlertDialogTitle>Confirmer la suppression</AlertDialogTitle>
           <AlertDialogDescription>
             Voulez-vous vraiment supprimer cet(te) {entityLabel}
-            {entityName ? ` : " ${entityName}" ` : ''} ?
-            Cette action est irréversible.
+            {entityName ? ` : " ${entityName}" ` : ''} ? Cette action est irréversible.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Annuler</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} className="bg-destructive text-white hover:bg-destructive/80">
+          <AlertDialogAction
+            onClick={onConfirm}
+            className="bg-destructive text-white hover:bg-destructive/80"
+          >
             {confirmText}
           </AlertDialogAction>
         </AlertDialogFooter>

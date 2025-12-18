@@ -17,121 +17,121 @@ import { ForgotPassword } from '../pages/ForgotPassword';
 
 export const router = createBrowserRouter([
   {
-    path: "/",
+    path: '/',
     element: <PublicRoute />,
     children: [
       {
-        path: "/",
+        path: '/',
         element: <LoginPage />,
       },
       {
-        path: "/login",
+        path: '/login',
         element: <LoginPage />,
       },
       {
-        path: "/register",
+        path: '/register',
         element: <RegisterPage />,
       },
       {
-        path: "/forgot-password",
+        path: '/forgot-password',
         element: <ForgotPassword />,
       },
     ],
   },
   {
-    path: "/notifications",
+    path: '/notifications',
     element: <ProtectedRoute />,
     children: [
       {
-        path: "",
+        path: '',
         element: <NotificationsPage />,
       },
     ],
   },
   {
-    path: "/dashboard-admin",
+    path: '/dashboard-admin',
     element: <ProtectedRoute allowedRoles={['admin']} />,
     children: [
       {
-        path: "",
+        path: '',
         element: <DashboardAdmin />,
       },
     ],
   },
   {
-    path: "/dashboard-agent",
+    path: '/dashboard-agent',
     element: <ProtectedRoute allowedRoles={['agent']} />,
     children: [
       {
-        path: "",
+        path: '',
         element: <DashboardAgent />,
       },
     ],
   },
   {
-    path: "/dashboard-client",
+    path: '/dashboard-client',
     element: <ProtectedRoute allowedRoles={['client']} />,
     children: [
       {
-        path: "",
+        path: '',
         element: <DashboardClient />,
       },
     ],
   },
   {
-    path: "/tickets",
+    path: '/tickets',
     element: <ProtectedRoute />,
     children: [
       {
-        path: "",
+        path: '',
         element: <TicketsListPage />,
       },
       {
-        path: "create",
+        path: 'create',
         element: <CreateTicketPage />,
       },
       {
-        path: ":id",
+        path: ':id',
         element: <TicketDetailPage />,
       },
     ],
   },
   {
-    path: "/profile",
+    path: '/profile',
     element: <ProtectedRoute />,
     children: [
       {
-        path: "",
+        path: '',
         element: <ProfilePage />,
       },
     ],
   },
   {
-    path: "/users",
+    path: '/users',
     element: <ProtectedRoute allowedRoles={['admin']} />,
     children: [
       {
-        path: "",
+        path: '',
         element: <UsersManagementPage />,
       },
     ],
   },
   {
-    path: "/categories",
+    path: '/categories',
     element: <ProtectedRoute allowedRoles={['admin']} />,
     children: [
       {
-        path: "",
+        path: '',
         element: <CategoriesManagementPage />,
       },
     ],
   },
   {
-    path: "/sla",
+    path: '/sla',
     element: <ProtectedRoute allowedRoles={['admin']} />,
     children: [
       {
-        path: "",
+        path: '',
         element: <SLAManagementPage />,
       },
     ],

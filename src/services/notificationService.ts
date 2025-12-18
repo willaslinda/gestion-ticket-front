@@ -21,12 +21,15 @@ export const notificationService = {
       const { data } = await api.get(`/notifications/user/${userId}`);
       return Array.isArray(data) ? data.map(mapServerNotificationToUi) : [];
     } catch (err) {
-      console.warn('Erreur récupération notifications utilisateur, fallback sur méthode locale:', err);
+      console.warn(
+        'Erreur récupération notifications utilisateur, fallback sur méthode locale:',
+        err
+      );
       // Fallback sur l'ancienne méthode si l'API n'est pas disponible
       const tickets = await ticketService.getAllTickets();
       const notifications: Notification[] = tickets
-        .filter(t => t.clientId === userId || t.assignedTo === userId)
-        .map(t => {
+        .filter((t) => t.clientId === userId || t.assignedTo === userId)
+        .map((t) => {
           const isAssigned = t.assignedTo === userId;
           const message = isAssigned
             ? `Nouveau ticket assigné: ${t.title}`
@@ -67,5 +70,3 @@ export const notificationService = {
     }
   },
 };
-
-

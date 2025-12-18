@@ -59,10 +59,22 @@ function mapServerTicketToUi(server: any): Ticket {
     description: server.description,
     status: normalizeStatus(server.status_id, server.Status),
     priority: normalizePriority(server.priorite_id, server.Priorite),
-    categoryId: server.categorie_id ? String(server.categorie_id) : String(server.Categorie?.id ?? ''),
-    clientId: server.demandeur_id ? String(server.demandeur_id) : String(server.demandeur?.id ?? ''),
-    assignedTo: server.agent_assigne_id ? String(server.agent_assigne_id) : server.agent ? String(server.agent.id) : undefined,
-    slaId: server.sla_initial_id ? String(server.sla_initial_id) : server.SLA ? String(server.SLA.id) : undefined,
+    categoryId: server.categorie_id
+      ? String(server.categorie_id)
+      : String(server.Categorie?.id ?? ''),
+    clientId: server.demandeur_id
+      ? String(server.demandeur_id)
+      : String(server.demandeur?.id ?? ''),
+    assignedTo: server.agent_assigne_id
+      ? String(server.agent_assigne_id)
+      : server.agent
+        ? String(server.agent.id)
+        : undefined,
+    slaId: server.sla_initial_id
+      ? String(server.sla_initial_id)
+      : server.SLA
+        ? String(server.SLA.id)
+        : undefined,
     slaDeadline: server.sla_deadline ?? undefined,
     createdAt: server.date_creation ?? server.createdAt ?? new Date().toISOString(),
     updatedAt: server.date_mise_a_jour ?? server.updatedAt ?? new Date().toISOString(),
@@ -72,22 +84,33 @@ function mapServerTicketToUi(server: any): Ticket {
 function normalizeStatus(statusId: any, statusObj: any) {
   if (statusObj?.code) return statusObj.code;
   switch (String(statusId)) {
-    case '1': return 'nouveau';
-    case '2': return 'en_cours';
-    case '3': return 'en_attente';
-    case '4': return 'resolu';
-    case '5': return 'ferme';
-    default: return 'nouveau';
+    case '1':
+      return 'nouveau';
+    case '2':
+      return 'en_cours';
+    case '3':
+      return 'en_attente';
+    case '4':
+      return 'resolu';
+    case '5':
+      return 'ferme';
+    default:
+      return 'nouveau';
   }
 }
 
 function normalizePriority(priorityId: any, priorityObj: any) {
   if (priorityObj?.code) return priorityObj.code;
   switch (String(priorityId)) {
-    case '1': return 'basse';
-    case '2': return 'moyenne';
-    case '3': return 'haute';
-    case '4': return 'critique';
-    default: return 'moyenne';
+    case '1':
+      return 'basse';
+    case '2':
+      return 'moyenne';
+    case '3':
+      return 'haute';
+    case '4':
+      return 'critique';
+    default:
+      return 'moyenne';
   }
 }

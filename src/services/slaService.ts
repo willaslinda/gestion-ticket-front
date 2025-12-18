@@ -78,8 +78,8 @@ function mapServerSlaToUi(server: any): SLA {
   const priorityId = rawPriorityId
     ? String(rawPriorityId)
     : rawPriorityCode
-    ? PRIORITY_CODES_TO_ID[String(rawPriorityCode).toLowerCase()] ?? String(rawPriorityCode)
-    : undefined;
+      ? (PRIORITY_CODES_TO_ID[String(rawPriorityCode).toLowerCase()] ?? String(rawPriorityCode))
+      : undefined;
 
   const priorityLabel =
     (priorityId && PRIORITY_LABELS[priorityId]) ||
@@ -89,15 +89,21 @@ function mapServerSlaToUi(server: any): SLA {
     id: String(server.id),
     name: server.nom ?? server.nom_sla ?? server.name ?? '',
     description: server.description ?? server.details ?? '',
-    maxResponseTime: Number(server.delai_reponse_max ?? server.maxResponseTime ?? server.delaiReponseMax ?? 0),
+    maxResponseTime: Number(
+      server.delai_reponse_max ?? server.maxResponseTime ?? server.delaiReponseMax ?? 0
+    ),
     maxResolutionTime: Number(
-      server.delai_resolution_max ?? server.delaiResolution ?? server.maxResolutionTime ?? server.delaiResolutionMax ?? 0
+      server.delai_resolution_max ??
+        server.delaiResolution ??
+        server.maxResolutionTime ??
+        server.delaiResolutionMax ??
+        0
     ),
     categoryId: server.categorie_id
       ? String(server.categorie_id)
       : server.categorie?.id
-      ? String(server.categorie.id)
-      : undefined,
+        ? String(server.categorie.id)
+        : undefined,
     priorityId: priorityId ? String(priorityId) : undefined,
     priorityLabel: priorityLabel,
   };
